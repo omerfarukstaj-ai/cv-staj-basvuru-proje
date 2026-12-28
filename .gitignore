@@ -1,0 +1,18 @@
+# Build outputs
+bin/
+obj/
+.vs/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+*.user
+*.suo
+*.cache
+
+# Local application data (contains user accounts, CVs and applications)
+App_Data/*.json
+App_Data/*.tmp
+
+# Logs
+*.log

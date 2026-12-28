@@ -1,0 +1,5 @@
+@{ ViewData["Title"] = "Üye Ol"; }
+<div class="auth-wrap"><div class="auth-card"><span class="eyebrow">İŞBUL.NET'E KATIL</span><h1>Hesap oluştur</h1><p>Kariyer yolculuğuna hemen başla.</p>
+@if (ViewBag.Error != null) { <div class="alert alert-error">@ViewBag.Error</div> }
+<form method="post"><div class="form-group"><label>Ad Soyad</label><input name="fullName" required autocomplete="name" /></div><div class="form-group"><label>E-posta</label><input name="email" type="email" required autocomplete="email" /></div><div class="form-group"><label>Şifre (en az 8 karakter)</label><input name="password" type="password" minlength="8" required autocomplete="new-password" /></div><button class="btn btn-primary btn-block">Üye Ol</button></form>
+<div class="auth-bottom">Zaten hesabın var mı? <a asp-action="Login">Giriş yap</a></div></div></div>

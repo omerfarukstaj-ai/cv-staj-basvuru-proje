@@ -1,0 +1,1 @@
+// Genel arayüz etkileşimleri.

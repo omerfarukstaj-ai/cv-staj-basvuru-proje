@@ -1,0 +1,25 @@
+@{ ViewData["Title"] = "Kariyerine İlk Adım"; var jobs = ViewBag.Internships as List<Internship> ?? new(); }
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">KARİYER YOLCULUĞUN BURADA BAŞLIYOR</span>
+            <h1>Geleceğine giden<br /><span>ilk adımı</span> at.</h1>
+            <p>Profesyonel CV'ni oluştur, mülakatlara hazırlan ve sana uygun staj fırsatlarını tek platformdan takip et.</p>
+            <div class="hero-actions"><a class="btn btn-primary" asp-controller="Cv" asp-action="Index">CV'mi Oluştur <span>→</span></a><a class="btn btn-light" asp-controller="Internships" asp-action="Index">Staj İlanlarını Gör</a></div>
+            <div class="hero-points"><span>✓ Ücretsiz CV oluşturucu</span><span>✓ Mülakat soru bankası</span></div>
+        </div>
+        <div class="image-placeholder hero-image"><div class="placeholder-inner"><span class="placeholder-icon">▧</span><strong>ANA SAYFA SLIDER GÖRSELİ</strong><small>Görselini buraya ekleyebilirsin</small></div></div>
+    </div>
+</section>
+<section class="container section">
+    <div class="section-heading"><span class="eyebrow">İŞBUL.NET İLE</span><h2>Kariyerine hazır ol</h2><p>İhtiyacın olan araçlar tek bir yerde.</p></div>
+    <div class="feature-grid">
+        <a class="feature-card" asp-controller="Cv" asp-action="Index"><div class="feature-icon blue">▤</div><h3>CV Oluştur</h3><p>Bilgilerini ekle, şablonunu seç ve CV'ni PDF olarak kaydet.</p><span class="text-link">CV hazırlamaya başla →</span></a>
+        <a class="feature-card" asp-controller="Interview" asp-action="Index"><div class="feature-icon purple">☷</div><h3>Mülakata Hazırlan</h3><p>Farklı kategorilerdeki sorularla görüşme pratiği yap.</p><span class="text-link">Soruları keşfet →</span></a>
+        <a class="feature-card" asp-controller="Internships" asp-action="Index"><div class="feature-icon green">⌕</div><h3>Staj Fırsatları</h3><p>İlanları incele, başvur ve başvuru sürecini takip et.</p><span class="text-link">İlanları görüntüle →</span></a>
+    </div>
+</section>
+<section class="soft-section"><div class="container split-section"><div><span class="eyebrow">KENDİNİ EN İYİ ŞEKİLDE ANLAT</span><h2>İlk izlenimin güçlü olsun.</h2><p>Modern veya klasik CV şablonlarından birini seç. Bilgilerini girerken ön izlemeni anlık olarak gör ve hazır olduğunda PDF olarak kaydet.</p><a class="btn btn-primary" asp-controller="Cv" asp-action="Index">CV Oluştur</a></div><div class="image-placeholder promo-image"><div class="placeholder-inner"><span class="placeholder-icon">▧</span><strong>CV TANITIM GÖRSELİ</strong></div></div></div></section>
+<section class="container section"><div class="section-heading"><span class="eyebrow">YENİ FIRSATLAR</span><h2>Staj ilanlarını keşfet</h2><p>Kariyerine değer katacak ilk deneyimini bul.</p></div>
+@if (jobs.Count > 0) { <div class="job-grid">@foreach (var job in jobs) { <article class="job-card"><span class="job-tag">Staj</span><h3>@job.Title</h3><p>@job.Company · @job.City</p><a class="text-link" asp-controller="Internships" asp-action="Index">İlanı incele →</a></article> }</div> } else { <div class="empty-state">Yeni staj ilanları eklendiğinde burada görüntülenecek.</div> }
+</section>

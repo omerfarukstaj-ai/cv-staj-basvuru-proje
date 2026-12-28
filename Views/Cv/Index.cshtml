@@ -1,0 +1,19 @@
+@model CvProfile
+@{ ViewData["Title"] = "CV Oluştur"; }
+<section class="page-banner"><div class="container"><span class="eyebrow">KENDİNİ EN İYİ ŞEKİLDE TANIT</span><h1>CV Oluşturucu</h1><p>Bilgilerini doldur, şablonunu seç ve ön izlemeni görüntüle.</p></div></section>
+<div class="container section">
+@if (TempData["Message"] != null) { <div class="alert alert-success">@TempData["Message"]</div> }
+<div class="cv-layout"><form asp-action="Save" method="post" class="panel cv-form">
+<h2>CV Bilgilerim</h2>
+<div class="form-grid"><div class="form-group"><label>Ad Soyad</label><input asp-for="FullName" id="FullName" /></div><div class="form-group"><label>E-posta</label><input asp-for="Email" id="Email" type="email" /></div><div class="form-group"><label>Telefon</label><input asp-for="Phone" id="Phone" /></div><div class="form-group"><label>Şehir</label><input asp-for="City" id="City" /></div></div>
+<div class="form-group"><label>Hakkımda</label><textarea asp-for="About" id="About" rows="3"></textarea></div>
+<div class="form-group"><label>Eğitim bilgileri</label><textarea asp-for="Education" id="Education" rows="3" placeholder="Okul, bölüm, tarih..."></textarea></div>
+<div class="form-group"><label>Beceriler</label><textarea asp-for="Skills" id="Skills" rows="3" placeholder="C#, HTML, CSS, takım çalışması..."></textarea></div>
+<div class="form-group"><label>Projeler</label><textarea asp-for="Projects" id="Projects" rows="3"></textarea></div>
+<div class="form-group"><label>Deneyimler</label><textarea asp-for="Experience" id="Experience" rows="3"></textarea></div>
+<div class="form-group"><label>Sertifikalar</label><textarea asp-for="Certificates" id="Certificates" rows="2"></textarea></div>
+<div class="form-group"><label>CV Şablonu</label><select asp-for="Template" id="Template"><option value="modern">Modern</option><option value="classic">Klasik</option></select></div>
+<button class="btn btn-primary btn-block">Bilgilerimi Kaydet</button><a class="btn btn-light btn-block" asp-action="Preview">Kaydedilmiş CV'yi Görüntüle / PDF</a>
+</form>
+<aside class="panel preview-panel"><div class="preview-head"><div><span class="eyebrow">CANLI ÖN İZLEME</span><h2>CV Önizlemesi</h2></div><span class="live-dot">● Canlı</span></div><div id="cvLive" class="cv-paper"><div class="cv-paper-head"><h2 id="pFullName">Ad Soyad</h2><p id="pContact">E-posta · Telefon · Şehir</p></div><div class="cv-paper-body"><div class="cv-section"><h3>HAKKIMDA</h3><p id="pAbout">Kendinizi kısaca tanıtın.</p></div><div class="cv-section"><h3>EĞİTİM</h3><p id="pEducation">Eğitim bilgilerinizi ekleyin.</p></div><div class="cv-section"><h3>BECERİLER</h3><p id="pSkills">Becerilerinizi ekleyin.</p></div><div class="cv-section"><h3>PROJELER</h3><p id="pProjects">Projelerinizi ekleyin.</p></div><div class="cv-section"><h3>DENEYİM</h3><p id="pExperience">Deneyimlerinizi ekleyin.</p></div><div class="cv-section"><h3>SERTİFİKALAR</h3><p id="pCertificates">Sertifikalarınızı ekleyin.</p></div></div></div></aside></div></div>
+@section Scripts { <script src="~/js/cv.js" asp-append-version="true"></script> }

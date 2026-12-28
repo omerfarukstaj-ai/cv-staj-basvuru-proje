@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - İşbul.net</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <div class="container nav">
+        <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-icon">İ</span> İşbul.net</a>
+        <button class="menu-toggle" type="button" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <nav class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+            <a asp-controller="Cv" asp-action="Index">CV Oluştur</a>
+            <a asp-controller="Interview" asp-action="Index">Mülakat Hazırlık</a>
+            <a asp-controller="Internships" asp-action="Index">Staj İlanları</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Internships" asp-action="MyApplications">Başvurularım</a>
+                @if (User.IsInRole("Employer")) { <a asp-controller="Admin" asp-action="Index">Yönetim</a> }
+                <span class="nav-user">@User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form"><button class="btn btn-outline btn-small">Çıkış</button></form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                <a class="btn btn-primary btn-small" asp-controller="Account" asp-action="Register">Üye Ol</a>
+            }
+        </nav>
+    </div>
+</header>
+<main>@RenderBody()</main>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><a class="brand footer-brand" asp-controller="Home" asp-action="Index">İşbul.net</a><p>Kariyer yolculuğunun ilk adımı.</p></div>
+        <div><strong>Keşfet</strong><a asp-controller="Cv" asp-action="Index">CV Oluştur</a><a asp-controller="Interview" asp-action="Index">Mülakat Hazırlık</a><a asp-controller="Internships" asp-action="Index">Staj İlanları</a></div>
+        <div class="image-placeholder small-placeholder"><span>ALT BÖLÜM GÖRSEL ALANI</span></div>
+    </div>
+    <div class="container copyright">© @DateTime.Now.Year İşbul.net · Tüm hakları saklıdır.</div>
+</footer>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

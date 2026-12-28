@@ -1,0 +1,22 @@
+@{
+    var sections = new List<(string Title, string Content)>
+    {
+        ("HAKKIMDA", Model.About),
+        ("EĞİTİM", Model.Education),
+        ("BECERİLER", Model.Skills),
+        ("PROJELER", Model.Projects),
+        ("DENEYİM", Model.Experience),
+        ("SERTİFİKALAR", Model.Certificates)
+    };
+}
+
+@foreach (var item in sections)
+{
+    if (!string.IsNullOrWhiteSpace(item.Content))
+    {
+        <div class="cv-section">
+            <h3>@item.Title</h3>
+            <p>@item.Content</p>
+        </div>
+    }
+}

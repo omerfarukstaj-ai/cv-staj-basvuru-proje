@@ -1,0 +1,6 @@
+@model List<InterviewQuestion>
+@{ ViewData["Title"] = "Mülakat Hazırlık"; var groups = Model.GroupBy(x => x.Category); }
+<section class="page-banner"><div class="container"><span class="eyebrow">GÖRÜŞMEYE BİR ADIM ÖNDE BAŞLA</span><h1>Mülakat Hazırlık</h1><p>4 kategoride 40 soru ile kendini dene ve örnek cevap önerilerini incele.</p></div></section>
+<div class="container section"><div class="question-summary"><strong>@Model.Count soru</strong><span>·</span><span>@groups.Count() kategori</span></div>
+@foreach (var group in groups) { <section class="question-group"><h2>@group.Key <span class="count-pill">@group.Count() soru</span></h2><div class="accordion-list">@foreach (var q in group) { <details class="question-item"><summary><span class="question-number">@q.Id.ToString("00")</span>@q.Question</summary><div class="question-answer"><p><strong>Örnek cevap yaklaşımı</strong></p><p>@q.SampleAnswer</p><textarea rows="3" placeholder="Kendi cevabını burada hazırlayabilirsin..."></textarea></div></details> }</div></section> }
+</div>
