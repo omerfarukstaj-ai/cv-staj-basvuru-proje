@@ -1,0 +1,16 @@
+# Git and IDE
+.git/
+.github/
+.vs/
+.idea/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local user data and secrets (never bake these into the image)
+App_Data/*.json
+App_Data/*.tmp
+
+# Local configuration overrides
+appsettings.Development.json
